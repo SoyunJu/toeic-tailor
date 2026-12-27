@@ -5,6 +5,26 @@
 학생별 성적 데이터를 분석해 취약 파트에 집중한 맞춤 문제집을 AI로 자동 생성하고,  
 SweetBook API와 연동해 실물 인쇄 주문 또는 PDF 다운로드까지 원스톱으로 처리합니다.
 
+`React` `Vite` `Node.js` `Express` `PostgreSQL` `Prisma` `OpenAI` `PDFKit`
+
+![학생 목록](docs/screenshots/dashboard-main.png)
+
+| 맞춤 문제집 생성 | 문제집 미리보기 |
+|:---:|:---:|
+| ![생성](docs/screenshots/generate.png) | ![미리보기](docs/screenshots/pdf-preview.png) |
+| **학생별 취약 파트** | **인쇄 주문** |
+| ![학생 상세](docs/screenshots/student-detail.png) | ![주문](docs/screenshots/orders.png) |
+
+```mermaid
+flowchart LR
+    A[성적 엑셀] --> B[레벨 분류<br/>취약 파트 분석]
+    P[기출 PDF] --> Q[AI 문제 추출] --> DB[(문제 DB)]
+    B --> G[맞춤 문제집 생성]
+    DB --> G
+    G --> O[SweetBook 인쇄 주문]
+    G --> D[PDF 다운로드]
+```
+
 ---
 
 ## 목차
